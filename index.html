@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Psikotes LPK Jepang | AkiraBenkyou</title>
+<meta name="description" content="Latihan psikotes LPK Jepang: numerik, verbal, logika, deret angka, kepribadian, dan tes Kraepelin.">
+<meta name="theme-color" content="#FBF5EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FBF5EA'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23BF3029'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --latar:#FBF5EA; --kartu:#FFFDF8; --garis:#E8DCC7; --tinta:#3A312A; --redup:#6F6255;
+  --merah:#BF3029; --merah-tua:#9C241E; --merah-muda:#F9E4DE;
+  --kuning:#F6DFA6; --kuning-tua:#7A5510; --hijau:#3F7350; --hijau-muda:#E3EEDF;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--latar);color:var(--tinta);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.6rem;line-height:1.25;text-wrap:balance}
+h2{font-size:1.15rem;line-height:1.35}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.redup{color:var(--redup)}
+.kecil{font-size:.875rem}
+.angka{font-variant-numeric:tabular-nums}
+
+.kepala{position:sticky;top:0;z-index:5;background:var(--latar);border-bottom:1px solid var(--garis)}
+.kepala-isi{max-width:960px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.merek{display:flex;align-items:center;gap:10px;font-weight:700}
+.merek i{width:18px;height:18px;border-radius:50%;background:var(--merah);flex:none}
+.timer{font-weight:700;font-size:1.1rem;padding:4px 12px;border-radius:99px;background:var(--kartu);border:1px solid var(--garis)}
+.timer.mepet{background:var(--merah);border-color:var(--merah);color:#fff}
+.progres{height:4px;background:var(--garis)}
+.progres div{height:100%;background:var(--merah);transition:width .2s}
+
+main{max-width:960px;margin:auto;padding:20px 16px 40px}
+.sempit{max-width:620px;margin:auto}
+.tumpuk{display:grid;gap:16px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--radius);padding:20px}
+
+.tombol{min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--garis);background:var(--kartu);font-weight:600}
+.tombol:hover{border-color:var(--merah)}
+.tombol.utama{background:var(--merah);border-color:var(--merah);color:#fff}
+.tombol.utama:hover{background:var(--merah-tua)}
+.tombol:disabled{opacity:.45;cursor:default;border-color:var(--garis)}
+.penuh{width:100%}
+.baris{display:flex;flex-wrap:wrap;gap:10px}
+.baris>.tombol{flex:1 1 160px}
+
+label.isian{display:grid;gap:6px;font-weight:600}
+input[type=text]{width:100%;min-height:48px;padding:10px 14px;border:1px solid #CDBDA3;border-radius:12px;background:#fff}
+.galat{color:var(--merah-tua);font-size:.875rem;min-height:1.4em}
+.rincian{margin:0;display:grid}
+.rincian div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--garis)}
+.rincian div:last-child{border:0}
+.rincian dd{margin:0;font-weight:600;text-align:right}
+ul.petunjuk{margin:0;padding-left:20px;display:grid;gap:6px}
+
+/* Halaman tes */
+.tes{display:flex;flex-direction:column;gap:16px} /* flex, agar .aksi bisa menempel di bawah layar */
+.soal-atas{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px}
+.soal-teks{font-size:1.1rem;font-weight:600;line-height:1.5;white-space:pre-line;overflow-wrap:break-word}
+fieldset{border:0;margin:18px 0 0;padding:0;display:grid;gap:10px;min-width:0}
+.opsi{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--garis);border-radius:12px;background:#fff;cursor:pointer;position:relative}
+.opsi:hover{border-color:var(--merah)}
+.opsi input{position:absolute;opacity:0;width:1px;height:1px}
+.opsi b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--garis);font-size:.9rem}
+.opsi:has(input:checked){border-color:var(--merah);background:var(--merah-muda)}
+.opsi:has(input:checked) b{background:var(--merah);border-color:var(--merah);color:#fff}
+.opsi:has(input:focus-visible){outline:3px solid var(--merah);outline-offset:2px}
+.aksi{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:var(--latar);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.aksi .tombol{padding:10px 6px}
+.tombol.ragu[aria-pressed=true]{background:var(--kuning);border-color:#DDBB66;color:var(--kuning-tua)}
+.tab{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tab button{min-height:40px;padding:6px 12px;border-radius:99px;border:1px solid var(--garis);background:transparent;font-size:.875rem;font-weight:600}
+.tab button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.nomor{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.nomor button{min-height:44px;padding:0;border-radius:10px;border:1px solid var(--garis);background:#fff;font-weight:600;font-size:.9rem}
+.nomor .isi{background:var(--merah-muda);border-color:#E9BFB5;color:var(--merah-tua)}
+.nomor .tanda{background:var(--kuning);border-color:#DDBB66;color:var(--kuning-tua)}
+.nomor .kini{outline:2px solid var(--tinta);outline-offset:1px}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0}
+.legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;border:1px solid var(--garis);background:#fff;margin-right:6px;vertical-align:-1px}
+.legenda .l-isi::before{background:var(--merah-muda);border-color:#E9BFB5}
+.legenda .l-tanda::before{background:var(--kuning);border-color:#DDBB66}
+
+/* Hasil */
+.skor{text-align:center}
+.skor strong{display:block;font-size:3.6rem;line-height:1.1;color:var(--merah)}
+.skor strong small{font-size:1.2rem;color:var(--redup);font-weight:600}
+.lencana{display:inline-block;margin:8px 0;padding:4px 14px;border-radius:99px;background:var(--merah-muda);color:var(--merah-tua);font-weight:700}
+.batang{display:grid;gap:14px;margin-top:14px}
+.batang-atas{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+.lajur{height:10px;border-radius:99px;background:#F0E6D4;overflow:hidden}
+.lajur div{height:100%;border-radius:99px;background:var(--merah)}
+.profil .lajur div{background:#C98F7C}
+.ulasan{display:grid;gap:12px}
+.ulasan .soal-teks{font-size:1rem;margin-bottom:10px}
+.status{font-weight:700;font-size:.875rem}
+.status.benar{color:var(--hijau)} .status.salah{color:var(--merah-tua)} .status.kosong{color:var(--redup)}
+.jawaban{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.jawaban li{padding:6px 10px;border-radius:8px}
+.jawaban .j-benar{background:var(--hijau-muda);font-weight:600}
+.jawaban .j-salah{background:var(--merah-muda)}
+.bahas{margin-top:10px;padding-top:10px;border-top:1px solid var(--garis)}
+
+/* Kraepelin */
+.kr-soal{text-align:center;padding:12px}
+.kr-soal div{font-size:3.4rem;line-height:1.15;font-weight:700}
+.papan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.papan button{min-height:60px;font-size:1.5rem;font-weight:700;border-radius:14px;border:1px solid var(--garis);background:var(--kartu);user-select:none;-webkit-user-select:none}
+.papan button:active{background:var(--merah-muda);border-color:var(--merah)}
+.papan button:last-child{grid-column:2}
+.petak{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.petak div{border:1px solid var(--garis);border-radius:12px;padding:12px;background:#fff}
+.petak b{display:block;font-size:1.5rem;line-height:1.3}
+
+dialog{border:1px solid var(--garis);border-radius:var(--radius);background:var(--kartu);color:var(--tinta);padding:22px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(58,49,42,.45)}
+dialog p{margin:10px 0 18px;white-space:pre-line}
+
+@media (min-width:800px){
+  .tes{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"soal nav" "aksi nav";grid-template-rows:auto 1fr;align-items:start}
+  .t-soal{grid-area:soal}.t-nav{grid-area:nav}.aksi{grid-area:aksi;position:static;padding:0}
+  .kartu{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="kepala">
+  <div class="kepala-isi">
+    <div class="merek"><i aria-hidden="true"></i>AkiraBenkyou</div>
+    <div id="timer" class="timer angka" role="timer" aria-label="Sisa waktu" hidden></div>
+  </div>
+  <div id="progres" class="progres" hidden><div></div></div>
+</header>
+<main id="app"></main>
+<dialog id="dialog" aria-labelledby="d-judul">
+  <h2 id="d-judul"></h2>
+  <p id="d-isi"></p>
+  <div class="baris">
+    <button class="tombol" id="d-batal" type="button"></button>
+    <button class="tombol utama" id="d-ya" type="button"></button>
+  </div>
+</dialog>
+<noscript><p style="padding:20px">Latihan ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+
+<script>
+"use strict";
+
+/* ===== DATA SOAL =====
+   Format: [pertanyaan, [A, B, C, D], kunci, pembahasan] */
+const BANK = {
+  numerik: [
+    ["125 + 75 × 4 − 50 = …", ["350", "375", "425", "750"], "B",
+      "Kerjakan perkalian lebih dulu: 75 × 4 = 300. Lalu 125 + 300 − 50 = 375."],
+    ["3/4 + 5/8 − 1/2 = …", ["5/8", "3/4", "7/8", "1 1/8"], "C",
+      "Samakan penyebut menjadi 8: 6/8 + 5/8 − 4/8 = 7/8."],
+    ["35% dari 240 adalah …", ["84", "88", "90", "96"], "A",
+      "35/100 × 240 = 84."],
+    ["Sepasang sepatu kerja berharga Rp320.000 dan mendapat diskon 15%. Berapa harga yang harus dibayar?",
+      ["Rp268.000", "Rp272.000", "Rp280.000", "Rp305.000"], "B",
+      "Diskon = 15% × 320.000 = 48.000. Harga bayar = 320.000 − 48.000 = Rp272.000."],
+    ["Rata-rata nilai 5 siswa adalah 78. Seorang siswa lain dengan nilai 90 bergabung. Berapa rata-rata nilai mereka sekarang?",
+      ["76", "78", "79", "80"], "D",
+      "Jumlah nilai awal = 5 × 78 = 390. Jumlah baru = 390 + 90 = 480. Rata-rata = 480 ÷ 6 = 80."],
+    ["Suatu pekerjaan selesai dalam 12 hari oleh 6 orang. Dengan kecepatan kerja yang sama, berapa hari jika dikerjakan 9 orang?",
+      ["8 hari", "9 hari", "10 hari", "18 hari"], "A",
+      "Total pekerjaan = 6 × 12 = 72 hari-orang. Dengan 9 orang: 72 ÷ 9 = 8 hari."],
+    ["Sebuah kereta melaju dengan kecepatan tetap 72 km/jam selama 2 jam 45 menit. Berapa jarak yang ditempuh?",
+      ["176 km", "180 km", "194 km", "198 km"], "D",
+      "2 jam 45 menit = 2,75 jam. Jarak = 72 × 2,75 = 198 km."],
+    ["Perbandingan uang Ari dan Beni adalah 3 : 5. Jumlah uang mereka Rp640.000. Berapa uang Beni?",
+      ["Rp240.000", "Rp320.000", "Rp400.000", "Rp480.000"], "C",
+      "Jumlah bagian = 3 + 5 = 8. Uang Beni = 5/8 × 640.000 = Rp400.000."],
+    ["Jika 1 yen dianggap setara Rp105, maka 24.000 yen setara dengan …",
+      ["Rp2.052.000", "Rp2.250.000", "Rp2.520.000", "Rp2.620.000"], "C",
+      "24.000 × 105 = 2.520.000, jadi Rp2.520.000."],
+    ["Jika 2x + 7 = 31, maka nilai 3x − 4 adalah …", ["28", "32", "36", "40"], "B",
+      "2x = 31 − 7 = 24, sehingga x = 12. Maka 3 × 12 − 4 = 32."],
+    ["Sebuah persegi panjang memiliki keliling 46 cm dan panjang 15 cm. Berapa luasnya?",
+      ["120 cm²", "150 cm²", "240 cm²", "465 cm²"], "A",
+      "Panjang + lebar = 46 ÷ 2 = 23, jadi lebar = 23 − 15 = 8 cm. Luas = 15 × 8 = 120 cm²."],
+    ["Sebuah mesin menghasilkan 45 komponen dalam 6 menit. Berapa komponen yang dihasilkan dalam 40 menit?",
+      ["240", "270", "280", "300"], "D",
+      "Per menit: 45 ÷ 6 = 7,5 komponen. Dalam 40 menit: 7,5 × 40 = 300 komponen."],
+    ["Barang dibeli seharga Rp250.000 dan dijual Rp300.000. Berapa persen keuntungannya dari harga beli?",
+      ["16,7%", "20%", "25%", "50%"], "B",
+      "Untung = 300.000 − 250.000 = 50.000. Persentase = 50.000 ÷ 250.000 × 100% = 20%."],
+    ["Dari 40 siswa, 25 orang mengulang kosakata, 20 orang mengulang kanji, dan 8 orang mengulang keduanya. Berapa siswa yang tidak mengulang satu pun?",
+      ["3", "5", "8", "13"], "A",
+      "Yang mengulang minimal satu = 25 + 20 − 8 = 37. Yang tidak mengulang satu pun = 40 − 37 = 3."],
+    ["√144 + 2³ × 5 = …", ["32", "42", "46", "52"], "D",
+      "√144 = 12 dan 2³ = 8. Perkalian lebih dulu: 8 × 5 = 40. Hasil = 12 + 40 = 52."]
+  ],
+  verbal: [
+    ["Sinonim (persamaan kata) dari CERMAT adalah …", ["Cepat", "Teliti", "Ramah", "Tegas"], "B",
+      "Cermat berarti saksama atau teliti."],
+    ["Sinonim (persamaan kata) dari ULET adalah …", ["Lemah", "Lambat", "Cerdik", "Gigih"], "D",
+      "Ulet berarti tidak mudah putus asa, sama maknanya dengan gigih."],
+    ["Sinonim (persamaan kata) dari KONSISTEN adalah …", ["Tetap", "Sementara", "Acak", "Ragu"], "A",
+      "Konsisten berarti tetap atau tidak berubah-ubah."],
+    ["Sinonim (persamaan kata) dari MANDIRI adalah …", ["Bersama", "Menyendiri", "Berdikari", "Berkuasa"], "C",
+      "Mandiri dan berdikari sama-sama berarti berdiri sendiri, tidak bergantung pada orang lain. Menyendiri berarti mengasingkan diri."],
+    ["Makna kata PRIORITAS yang paling tepat adalah …",
+      ["Hal tambahan", "Hal yang diutamakan", "Hal yang dirahasiakan", "Hal yang ditunda"], "B",
+      "Prioritas adalah hal yang didahulukan dan diutamakan daripada yang lain."],
+    ["Antonim (lawan kata) dari PROAKTIF adalah …", ["Agresif", "Kreatif", "Produktif", "Pasif"], "D",
+      "Proaktif berarti lebih aktif mengambil tindakan. Lawannya adalah pasif."],
+    ["Antonim (lawan kata) dari HEMAT adalah …", ["Boros", "Irit", "Kikir", "Miskin"], "A",
+      "Hemat berarti berhati-hati memakai uang atau barang. Lawannya adalah boros."],
+    ["Antonim (lawan kata) dari SEMENTARA adalah …", ["Singkat", "Darurat", "Permanen", "Berkala"], "C",
+      "Sementara berarti tidak untuk selamanya. Lawannya adalah permanen."],
+    ["Antonim (lawan kata) dari OPTIMIS adalah …", ["Yakin", "Realistis", "Pesimis", "Antusias"], "C",
+      "Optimis berarti berpandangan penuh harapan baik. Lawannya adalah pesimis."],
+    ["GURU : SEKOLAH = PERAWAT : …", ["Rumah sakit", "Obat", "Pasien", "Seragam"], "A",
+      "Hubungannya adalah profesi dan tempat bekerja. Guru bekerja di sekolah, perawat bekerja di rumah sakit."],
+    ["HAUS : MINUM = LELAH : …", ["Bekerja", "Keringat", "Berat", "Istirahat"], "D",
+      "Hubungannya adalah kondisi dan tindakan untuk mengatasinya. Haus diatasi dengan minum, lelah diatasi dengan istirahat."],
+    ["BENSIN : MOBIL = LISTRIK : …", ["Kabel", "Kipas angin", "Petir", "Tiang"], "B",
+      "Hubungannya adalah sumber energi dan alat yang digerakkannya. Bensin menggerakkan mobil, listrik menggerakkan kipas angin."],
+    ["PETANI : CANGKUL = TUKANG KAYU : …", ["Meja", "Kayu", "Gergaji", "Bengkel"], "C",
+      "Hubungannya adalah pekerja dan alat kerjanya. Petani memakai cangkul, tukang kayu memakai gergaji."],
+    ["Manakah kalimat yang paling efektif?",
+      ["Para siswa-siswa sedang belajar bahasa Jepang.",
+       "Siswa sedang belajar bahasa Jepang di kelas.",
+       "Siswa harus rajin agar supaya lulus ujian.",
+       "Di dalam kelas membahas tentang tata bahasa."], "B",
+      "Pilihan B jelas dan tidak berlebihan. “Para siswa-siswa” dan “agar supaya” adalah pengulangan makna, sedangkan pilihan D tidak memiliki subjek."],
+    ["Bacalah teks berikut.\n\n“Karyawan di perusahaan itu datang sepuluh menit sebelum jam kerja. Waktu tersebut dipakai untuk menyiapkan alat dan memeriksa rencana kerja, sehingga pekerjaan dapat dimulai tepat waktu.”\n\nKesimpulan yang paling sesuai adalah …",
+      ["Karyawan boleh pulang sepuluh menit lebih awal.",
+       "Alat kerja hanya boleh diperiksa oleh atasan.",
+       "Rencana kerja dibuat setelah pekerjaan selesai.",
+       "Persiapan sebelum jam kerja membantu pekerjaan dimulai tepat waktu."], "D",
+      "Teks menyatakan bahwa persiapan sebelum jam kerja membuat pekerjaan dapat dimulai tepat waktu. Pilihan lain tidak disebutkan dalam teks."]
+  ],
+  logika: [
+    ["Semua peserta LPK wajib mengikuti senam pagi.\nRina adalah peserta LPK.\n\nKesimpulan yang tepat adalah …",
+      ["Rina boleh tidak mengikuti senam pagi.", "Rina adalah pelatih senam.", "Rina wajib mengikuti senam pagi.", "Hanya Rina yang wajib mengikuti senam pagi."], "C",
+      "Aturan berlaku untuk semua peserta. Karena Rina peserta, aturan itu juga berlaku untuk Rina."],
+    ["Jika hari hujan, latihan dilakukan di dalam ruangan.\nHari ini latihan tidak dilakukan di dalam ruangan.\n\nKesimpulan yang tepat adalah …",
+      ["Hari ini tidak hujan.", "Hari ini hujan.", "Latihan hari ini dibatalkan.", "Besok akan hujan."], "A",
+      "Pola: jika P maka Q; tidak Q; jadi tidak P (modus tollens). Latihan tidak di dalam ruangan, berarti hari ini tidak hujan."],
+    ["Semua perawat di klinik itu teliti.\nSebagian perawat di klinik itu bisa berbahasa Jepang.\n\nKesimpulan yang pasti benar adalah …",
+      ["Semua orang yang teliti adalah perawat.", "Semua perawat di klinik itu bisa berbahasa Jepang.", "Tidak ada orang teliti yang bisa berbahasa Jepang.", "Sebagian orang yang bisa berbahasa Jepang adalah orang yang teliti."], "D",
+      "Perawat yang bisa berbahasa Jepang juga pasti teliti, karena semua perawat di klinik itu teliti. Jadi ada orang yang bisa berbahasa Jepang sekaligus teliti."],
+    ["Andi lebih tinggi daripada Budi. Citra lebih pendek daripada Budi. Dedi lebih tinggi daripada Andi.\n\nSiapa yang paling pendek?",
+      ["Andi", "Citra", "Budi", "Dedi"], "B",
+      "Urutan dari yang tertinggi: Dedi, Andi, Budi, Citra. Jadi yang paling pendek adalah Citra."],
+    ["Lima orang mengantre. Hana paling depan dan Indra paling belakang. Eka berada di depan Fajar. Gita tepat di belakang Fajar.\n\nSiapa yang berada di urutan ketiga?",
+      ["Eka", "Gita", "Fajar", "Hana"], "C",
+      "Urutan 2 sampai 4 diisi Eka, Fajar, dan Gita. Eka di depan Fajar dan Gita tepat di belakang Fajar, sehingga urutannya Hana, Eka, Fajar, Gita, Indra. Urutan ketiga adalah Fajar."],
+    ["Jika seseorang lulus ujian, ia mengikuti wawancara.\nJika seseorang mengikuti wawancara, ia menyiapkan dokumen.\nSari lulus ujian.\n\nKesimpulan yang tepat adalah …",
+      ["Sari menyiapkan dokumen.", "Sari tidak mengikuti wawancara.", "Sari pasti diterima bekerja.", "Sari belum perlu menyiapkan dokumen."], "A",
+      "Lulus ujian → mengikuti wawancara → menyiapkan dokumen (silogisme berantai). Hasil penerimaan kerja tidak disebutkan."],
+    ["Jika lusa adalah hari Jumat, kemarin adalah hari …", ["Senin", "Selasa", "Rabu", "Kamis"], "B",
+      "Lusa Jumat berarti hari ini Rabu. Jadi kemarin adalah Selasa."],
+    ["Ingkaran (negasi) dari pernyataan “Semua siswa hadir tepat waktu” adalah …",
+      ["Semua siswa tidak hadir tepat waktu.", "Tidak ada siswa yang hadir.", "Sebagian siswa hadir tepat waktu.", "Ada siswa yang tidak hadir tepat waktu."], "D",
+      "Ingkaran dari “semua P” adalah “ada yang tidak P”. Cukup satu siswa tidak tepat waktu agar pernyataan awal salah."],
+    ["Tidak ada penghuni asrama yang membawa kendaraan.\nToni membawa kendaraan.\n\nKesimpulan yang tepat adalah …",
+      ["Toni bukan penghuni asrama.", "Toni adalah penghuni asrama.", "Semua yang bukan penghuni asrama membawa kendaraan.", "Toni tinggal dekat asrama."], "A",
+      "Jika Toni penghuni asrama, ia tidak akan membawa kendaraan. Karena Toni membawa kendaraan, ia bukan penghuni asrama."],
+    ["Doni berjalan menghadap utara. Ia belok kanan, lalu belok kanan lagi, kemudian belok kiri.\n\nKe arah mana Doni menghadap sekarang?",
+      ["Utara", "Barat", "Timur", "Selatan"], "C",
+      "Utara, belok kanan menjadi timur, belok kanan menjadi selatan, belok kiri menjadi timur."]
+  ],
+  deret: [
+    ["3, 7, 11, 15, 19, …", ["21", "23", "25", "27"], "B", "Setiap angka ditambah 4. 19 + 4 = 23."],
+    ["2, 6, 18, 54, …", ["108", "126", "148", "162"], "D", "Setiap angka dikali 3. 54 × 3 = 162."],
+    ["1, 4, 9, 16, 25, …", ["30", "34", "36", "49"], "C", "Deret bilangan kuadrat: 1², 2², 3², 4², 5², lalu 6² = 36."],
+    ["2, 3, 5, 8, 12, 17, …", ["23", "24", "25", "27"], "A", "Selisihnya naik satu: +1, +2, +3, +4, +5, lalu +6. 17 + 6 = 23."],
+    ["1, 1, 2, 3, 5, 8, 13, …", ["18", "20", "21", "26"], "C", "Setiap angka adalah jumlah dua angka sebelumnya. 8 + 13 = 21."],
+    ["96, 48, 24, 12, …", ["4", "6", "8", "10"], "B", "Setiap angka dibagi 2. 12 ÷ 2 = 6."],
+    ["5, 10, 8, 16, 14, 28, …", ["26", "30", "42", "56"], "A", "Polanya bergantian × 2 lalu − 2. Setelah 14 × 2 = 28, berikutnya 28 − 2 = 26."],
+    ["3, 20, 6, 17, 9, 14, 12, …", ["8", "9", "10", "11"], "D",
+      "Ada dua deret berselang-seling: 3, 6, 9, 12 (+3) dan 20, 17, 14 (−3). Berikutnya 14 − 3 = 11."],
+    ["2, 5, 11, 23, 47, …", ["71", "94", "95", "96"], "C", "Setiap angka dikali 2 lalu ditambah 1. 47 × 2 + 1 = 95."],
+    ["100, 98, 94, 88, 80, …", ["68", "70", "72", "74"], "B", "Pengurangannya naik dua: −2, −4, −6, −8, lalu −10. 80 − 10 = 70."]
+  ]
+};
+
+/* Pernyataan kepribadian: [dimensi, teks, dibalik?]
+   "dibalik" berarti pernyataan bernada kebalikan, sehingga nilainya dihitung 5 − pilihan. */
+const DIMENSI = ["Disiplin", "Kerja Sama", "Ketahanan", "Adaptasi", "Integritas"];
+const PERNYATAAN = [
+  [0, "Saya datang sebelum waktu yang ditentukan."],
+  [1, "Saya senang membantu teman satu tim yang kesulitan."],
+  [2, "Saya tetap berusaha meskipun pekerjaan terasa berat."],
+  [3, "Saya mudah menyesuaikan diri dengan lingkungan baru."],
+  [4, "Saya mengakui kesalahan yang saya buat."],
+  [0, "Saya mengikuti aturan walaupun tidak ada yang mengawasi."],
+  [1, "Saya mendengarkan pendapat orang lain sebelum memutuskan."],
+  [2, "Saya bisa tetap tenang saat berada di bawah tekanan."],
+  [3, "Saya bersedia mempelajari cara kerja yang berbeda dari kebiasaan saya."],
+  [4, "Saya menepati janji yang sudah saya buat."],
+  [0, "Saya sering menunda tugas sampai mendekati batas waktu.", true],
+  [1, "Saya lebih suka mengerjakan semuanya sendiri daripada berbagi tugas.", true],
+  [2, "Saya mudah menyerah ketika gagal pada percobaan pertama.", true],
+  [3, "Saya merasa sangat terganggu ketika rencana tiba-tiba berubah.", true],
+  [4, "Saya cenderung diam ketika hasil kerja saya bermasalah.", true],
+  [0, "Saya merapikan peralatan setelah selesai menggunakannya."],
+  [1, "Saya memberi tahu rekan jika ada informasi yang mereka perlukan."],
+  [2, "Saya cepat bangkit setelah mengalami kekecewaan."],
+  [3, "Saya menghargai kebiasaan dan budaya yang berbeda."],
+  [4, "Saya menyampaikan laporan sesuai keadaan yang sebenarnya."]
+];
+const SKALA = ["Sangat tidak sesuai", "Tidak sesuai", "Sesuai", "Sangat sesuai"];
+
+/* ===== SUSUNAN TES ===== */
+const HURUF = "ABCD";
+const SEKSI = [
+  { id: "numerik", nama: "Numerik" },
+  { id: "verbal", nama: "Verbal" },
+  { id: "logika", nama: "Logika" },
+  { id: "deret", nama: "Deret Angka" },
+  { id: "pribadi", nama: "Kepribadian" }
+];
+const ITEM = [];
+SEKSI.forEach((s, si) => {
+  s.awal = ITEM.length;
+  if (s.id === "pribadi") {
+    PERNYATAAN.forEach(([dim, teks, balik], i) =>
+      ITEM.push({ si, label: "P" + (i + 1), teks, opsi: SKALA, dim, balik: !!balik }));
+  } else {
+    BANK[s.id].forEach(([teks, opsi, kunci, bahas]) =>
+      ITEM.push({ si, label: String(ITEM.length + 1), teks, opsi, kunci: HURUF.indexOf(kunci), bahas }));
+  }
+  s.jumlah = ITEM.length - s.awal;
+});
+const JUMLAH_SOAL = ITEM.filter(q => !("dim" in q)).length;
+const DURASI = 50 * 60 * 1000;
+const DURASI_KR = 90 * 1000;
+const NAMA_SIMPAN = "psikotes-lpk-v1";
+
+/* ===== PENYIMPANAN ===== */
+const kosong = () => ({ layar: "awal", nama: "", jawab: {}, ragu: {}, posisi: 0, akhir: 0, selesai: 0, habis: false, kr: null, krHasil: null });
+const LAYAR = { awal: gambarAwal, tes: gambarTes, hasil: gambarHasil, krAwal: gambarKrAwal, kr: gambarKr, krHasil: gambarKrHasil };
+let S = muat();
+let saring = "salah";
+
+function muat() {
+  try {
+    const d = JSON.parse(localStorage.getItem(NAMA_SIMPAN));
+    if (d && typeof d === "object" && LAYAR[d.layar] && ITEM[d.posisi] && (d.kr || d.layar !== "kr")) return Object.assign(kosong(), d);
+  } catch (e) { /* data rusak atau penyimpanan diblokir: mulai baru */ }
+  return kosong();
+}
+function simpan() {
+  try { localStorage.setItem(NAMA_SIMPAN, JSON.stringify(S)); } catch (e) { /* mode privat: tetap jalan tanpa simpan */ }
+}
+
+/* ===== PERHITUNGAN ===== */
+function hitungSkor(jawab) {
+  const seksi = SEKSI.filter(s => s.id !== "pribadi").map(s => {
+    let benar = 0;
+    for (let i = s.awal; i < s.awal + s.jumlah; i++) if (jawab[i] === ITEM[i].kunci) benar++;
+    return { nama: s.nama, benar, jumlah: s.jumlah, persen: Math.round(benar / s.jumlah * 100) };
+  });
+  const benar = seksi.reduce((n, s) => n + s.benar, 0);
+  return { seksi, benar, skor: Math.round(benar / JUMLAH_SOAL * 100) };
+}
+function kategori(skor) {
+  if (skor >= 85) return ["Sangat Baik", "Pertahankan ritme latihan Anda."];
+  if (skor >= 70) return ["Baik", "Dasar Anda kuat. Rapikan bagian yang masih meleset."];
+  if (skor >= 55) return ["Cukup", "Pelajari pembahasan, lalu coba lagi."];
+  return ["Perlu Latihan", "Mulai dari seksi dengan persentase terendah."];
+}
+// Estimasi IQ latihan dari skor kognitif (Numerik+Verbal+Logika+Deret).
+// Bukan IQ resmi: belum dinormakan ke populasi, hanya patokan latihan LPK.
+function estimasiIQ(skor) {
+  const titik = [[0,70],[30,85],[50,100],[70,112],[85,122],[100,135]];
+  let iq = 135;
+  for (let i = 1; i < titik.length; i++) {
+    if (skor <= titik[i][0]) {
+      const [x0,y0] = titik[i-1], [x1,y1] = titik[i];
+      iq = Math.round(y0 + (skor - x0) * (y1 - y0) / (x1 - x0));
+      break;
+    }
+  }
+  const kat = iq >= 130 ? "Sangat Superior" : iq >= 120 ? "Superior" :
+    iq >= 110 ? "Di Atas Rata-rata" : iq >= 90 ? "Rata-rata" :
+    iq >= 80 ? "Di Bawah Rata-rata" : "Perlu Latihan Intensif";
+  return { iq, kat };
+}
+function hitungProfil(jawab) {
+  return DIMENSI.map((nama, d) => {
+    let jumlah = 0, n = 0;
+    ITEM.forEach((q, i) => {
+      if (q.dim !== d || !(i in jawab)) return;
+      const nilai = jawab[i] + 1;           // 1 sampai 4
+      jumlah += q.balik ? 5 - nilai : nilai;
+      n++;
+    });
+    return { nama, persen: n ? Math.round((jumlah - n) / (3 * n) * 100) : null };
+  });
+}
+function hitungKraepelin(log) {
+  // log: [[milidetik sejak mulai, 1 jika benar / 0 jika salah], …]
+  const paruh = [log.filter(x => x[0] < DURASI_KR / 2), log.filter(x => x[0] >= DURASI_KR / 2)];
+  const benar = l => l.filter(x => x[1]).length;
+  const akurasi = l => l.length ? Math.round(benar(l) / l.length * 100) : 0;
+  const [a, b] = paruh.map(l => l.length);
+  const stabil = log.length ? Math.round(Math.min(a, b) / Math.max(a, b) * 100) : null;
+  let ket = "Belum ada jawaban untuk dinilai.";
+  if (stabil !== null) {
+    if (stabil >= 90) ket = "Kecepatan Anda sangat stabil dari awal sampai akhir.";
+    else {
+      const arah = b < a ? "melambat" : "meningkat";
+      ket = `Kecepatan Anda ${stabil >= 75 ? "sedikit " + arah : arah} pada paruh kedua.`;
+    }
+  }
+  return { dijawab: log.length, benar: benar(log), akurasi: akurasi(log),
+    kecepatan: Math.round(log.length / (DURASI_KR / 60000) * 10) / 10,
+    paruh: paruh.map(l => ({ dijawab: l.length, akurasi: akurasi(l) })), stabil, ket };
+}
+
+/* ===== BANTUAN TAMPILAN ===== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const aman = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const jam = ms => {
+  const d = Math.max(0, Math.ceil(ms / 1000));
+  return String(Math.floor(d / 60)).padStart(2, "0") + ":" + String(d % 60).padStart(2, "0");
+};
+const koma = n => String(n).replace(".", ",");
+const batang = (nama, persen, nilai) => `<div>
+  <div class="batang-atas"><span>${nama}</span><b class="angka">${nilai}</b></div>
+  <div class="lajur"><div style="width:${persen}%"></div></div></div>`;
+
+let jawabDialog = null;
+function tanya(judul, isi, ya, batal) {
+  $("#d-judul").textContent = judul;
+  $("#d-isi").textContent = isi;
+  $("#d-ya").textContent = ya;
+  $("#d-batal").textContent = batal;
+  $("#dialog").showModal();
+  return new Promise(r => { jawabDialog = r; });
+}
+function tutupDialog(hasil) {
+  if ($("#dialog").open) $("#dialog").close();
+  const r = jawabDialog;
+  jawabDialog = null;
+  if (r) r(hasil);
+}
+$("#d-ya").onclick = () => tutupDialog(true);
+$("#d-batal").onclick = () => tutupDialog(false);
+$("#dialog").addEventListener("cancel", e => { e.preventDefault(); tutupDialog(false); });
+
+/* ===== LAYAR ===== */
+function gambarAwal() {
+  app.innerHTML = `<div class="sempit tumpuk">
+    <div><h1>Latihan Psikotes LPK Jepang</h1>
+      <p class="redup" style="margin-top:6px">Kenali bentuk soalnya dan latih ketelitian Anda sebelum seleksi.</p></div>
+    <form id="form-awal" class="kartu tumpuk" novalidate>
+      <div><label class="isian">Nama Anda
+        <input type="text" id="nama" maxlength="60" autocomplete="name" aria-describedby="galat" value="${aman(S.nama)}"></label>
+        <div id="galat" class="galat" role="alert"></div></div>
+      <button class="tombol utama penuh" type="submit">Mulai tes (50 menit)</button>
+    </form>
+    <section class="kartu"><h2>Isi tes</h2>
+      <dl class="rincian">
+        ${SEKSI.map(s => `<div><dt>${s.nama}</dt><dd>${s.jumlah} ${s.id === "pribadi" ? "pernyataan" : "soal"}</dd></div>`).join("")}
+      </dl></section>
+    <section class="kartu tumpuk"><h2>Petunjuk</h2>
+      <ul class="petunjuk">
+        <li>Lima puluh soal pertama berpilihan A sampai D. Setiap jawaban benar bernilai 2, jawaban salah tidak mengurangi nilai.</li>
+        <li>Bagian Kepribadian tidak memiliki jawaban benar atau salah dan tidak memengaruhi skor.</li>
+        <li>Anda bebas berpindah nomor dan menandai soal yang masih ragu.</li>
+        <li>Progres tersimpan di perangkat ini. Jika halaman dimuat ulang, tes berlanjut dan waktu tetap berjalan.</li>
+        <li>Saat waktu habis, jawaban dikumpulkan otomatis.</li>
+      </ul></section>
+    <section class="kartu tumpuk"><div><h2>Tes Kraepelin</h2>
+      <p class="redup">Latihan terpisah selama 90 detik untuk mengukur kecepatan dan ketelitian berhitung.</p></div>
+      <button class="tombol penuh" type="button" data-aksi="kr-buka">Buka tes Kraepelin</button></section>
+  </div>`;
+  $("#nama").oninput = e => { S.nama = e.target.value; simpan(); };
+  $("#form-awal").onsubmit = e => {
+    e.preventDefault();
+    S.nama = $("#nama").value.trim();
+    if (!S.nama) { $("#galat").textContent = "Isi nama Anda dulu."; $("#nama").focus(); return; }
+    Object.assign(S, { jawab: {}, ragu: {}, posisi: 0, selesai: 0, habis: false, akhir: Date.now() + DURASI });
+    ke("tes");
+  };
+}
+
+function gambarTes() {
+  const i = S.posisi, q = ITEM[i], s = SEKSI[q.si], pribadi = s.id === "pribadi", akhir = i === ITEM.length - 1;
+  app.innerHTML = `<div class="tes">
+    <section class="kartu t-soal">
+      <div class="soal-atas kecil redup"><span>${s.nama}</span><span class="angka">${i - s.awal + 1} dari ${s.jumlah}</span></div>
+      <h1 class="soal-teks" id="teks" tabindex="-1">${q.si === 3 ? '<span class="kecil redup">Lanjutkan deret berikut.</span>\n' : ""}${aman(q.teks)}</h1>
+      <fieldset aria-labelledby="teks">
+        ${q.opsi.map((o, k) => `<label class="opsi"><input type="radio" name="jawab" value="${k}" ${S.jawab[i] === k ? "checked" : ""}>
+          <b aria-hidden="true">${pribadi ? k + 1 : HURUF[k]}</b><span>${aman(o)}</span></label>`).join("")}
+      </fieldset>
+    </section>
+    <section class="kartu t-nav" aria-label="Navigasi soal"></section>
+    <div class="aksi">
+      <button class="tombol" data-aksi="geser" data-n="-1" ${i ? "" : "disabled"}>Sebelumnya</button>
+      <button class="tombol ragu" data-aksi="ragu" aria-pressed="${!!S.ragu[i]}">Ragu</button>
+      ${akhir ? '<button class="tombol utama" data-aksi="selesai">Selesai</button>'
+              : '<button class="tombol utama" data-aksi="geser" data-n="1">Berikutnya</button>'}
+    </div></div>`;
+  app.querySelectorAll("input[name=jawab]").forEach(r => r.onchange = () => {
+    S.jawab[i] = Number(r.value); simpan(); gambarNav();
+  });
+  gambarNav();
+}
+function gambarNav() {
+  const s = SEKSI[ITEM[S.posisi].si], terisi = Object.keys(S.jawab).length;
+  $(".t-nav").innerHTML = `<div class="tab">${SEKSI.map(x =>
+      `<button data-aksi="lompat" data-i="${x.awal}" aria-pressed="${x === s}">${x.nama}</button>`).join("")}</div>
+    <div class="nomor">${ITEM.slice(s.awal, s.awal + s.jumlah).map((q, k) => {
+      const i = s.awal + k, isi = i in S.jawab, tanda = S.ragu[i], kini = i === S.posisi;
+      return `<button data-aksi="lompat" data-i="${i}" class="${tanda ? "tanda" : isi ? "isi" : ""} ${kini ? "kini" : ""}" ${kini ? 'aria-current="true"' : ""}
+        aria-label="Nomor ${q.label}, ${isi ? "terjawab" : "belum dijawab"}${tanda ? ", ragu" : ""}">${q.label}</button>`;
+    }).join("")}</div>
+    <div class="legenda kecil redup"><span class="l-isi">Terjawab</span><span class="l-tanda">Ragu</span><span>Kosong</span></div>
+    <p class="kecil redup angka" style="margin-bottom:12px">${terisi} dari ${ITEM.length} terisi</p>
+    <button class="tombol penuh" data-aksi="selesai">Selesai dan lihat hasil</button>`;
+  $("#progres div").style.width = terisi / ITEM.length * 100 + "%";
+}
+
+function gambarHasil() {
+  const h = hitungSkor(S.jawab), [kat, saran] = kategori(h.skor), profil = hitungProfil(S.jawab);
+  const iq = estimasiIQ(h.skor);
+  const adaProfil = profil.some(p => p.persen !== null);
+  const pakai = Math.max(0, DURASI - (S.akhir - S.selesai));
+  app.innerHTML = `<div class="sempit tumpuk">
+    <section class="kartu skor">
+      <h1 class="soal-teks">Hasil ${aman(S.nama)}</h1>
+      ${S.habis ? '<p class="redup kecil">Waktu habis, jawaban dikumpulkan otomatis.</p>' : ""}
+      <strong class="angka">${h.skor}<small> / 100</small></strong>
+      <span class="lencana">${kat}</span>
+      <p style="font-size:1.35rem;margin-top:14px">🧠 Estimasi IQ: <b class="angka">${iq.iq}</b></p>
+      <span class="lencana">${iq.kat}</span>
+      <p class="kecil redup">Estimasi dari skor Numerik, Verbal, Logika, dan Deret Angka untuk latihan LPK — bukan hasil tes IQ resmi.</p>
+      <p>${saran}</p>
+      <p class="kecil redup angka">${h.benar} dari ${JUMLAH_SOAL} soal benar, waktu ${jam(pakai)}</p>
+    </section>
+    <section class="kartu"><h2>Nilai per seksi</h2>
+      <div class="batang">${h.seksi.map(s => batang(`${s.nama} <span class="kecil redup">${s.benar}/${s.jumlah}</span>`, s.persen, s.persen + "%")).join("")}</div></section>
+    <section class="kartu profil"><h2>Profil kepribadian</h2>
+      <p class="kecil redup">Gambaran kecenderungan dari jawaban Anda, bukan penilaian benar atau salah dan bukan diagnosis psikologis.</p>
+      ${adaProfil ? `<div class="batang">${profil.map(p => batang(p.nama, p.persen || 0, p.persen === null ? "Belum diisi" : p.persen + "%")).join("")}</div>`
+                  : '<p style="margin-top:12px">Bagian ini belum diisi.</p>'}</section>
+    <section class="kartu tumpuk"><div><h2>Tes Kraepelin</h2>
+      <p class="redup">${S.krHasil ? `Terakhir: ${S.krHasil.dijawab} dijawab, akurasi ${S.krHasil.akurasi}%.` : "Latihan berhitung cepat selama 90 detik."}</p></div>
+      <button class="tombol penuh" data-aksi="kr-buka">Buka tes Kraepelin</button></section>
+    <section class="tumpuk"><h2>Pembahasan</h2>
+      <div class="tab" style="margin:0">
+        <button data-aksi="saring" data-mode="salah">Salah dan kosong (${JUMLAH_SOAL - h.benar})</button>
+        <button data-aksi="saring" data-mode="semua">Semua (${JUMLAH_SOAL})</button></div>
+      <div class="ulasan" id="ulasan"></div></section>
+    <button class="tombol utama penuh" data-aksi="ulangi">Ulangi tes</button>
+  </div>`;
+  gambarUlasan();
+}
+function gambarUlasan() {
+  app.querySelectorAll("[data-aksi=saring]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === saring));
+  const isi = ITEM.slice(0, JUMLAH_SOAL).map((q, i) => {
+    const j = S.jawab[i], status = j === undefined ? "kosong" : j === q.kunci ? "benar" : "salah";
+    if (saring === "salah" && status === "benar") return "";
+    return `<article class="kartu">
+      <div class="soal-atas kecil"><span class="redup">${SEKSI[q.si].nama}, nomor ${q.label}</span>
+        <span class="status ${status}">${{ kosong: "Tidak dijawab", benar: "Benar", salah: "Salah" }[status]}</span></div>
+      <h3 class="soal-teks">${aman(q.teks)}</h3>
+      <ul class="jawaban">${q.opsi.map((o, k) => `<li class="${k === q.kunci ? "j-benar" : k === j ? "j-salah" : ""}">${HURUF[k]}. ${aman(o)}${
+        k === q.kunci ? ' <span class="kecil">(kunci)</span>' : ""}${k === j ? ' <span class="kecil">(jawaban Anda)</span>' : ""}</li>`).join("")}</ul>
+      <p class="bahas">${aman(q.bahas)}</p></article>`;
+  }).join("");
+  $("#ulasan").innerHTML = isi || '<p class="kartu">Semua jawaban Anda benar. Pilih “Semua” untuk membaca pembahasan lengkap.</p>';
+}
+
+function gambarKrAwal() {
+  app.innerHTML = `<div class="sempit tumpuk"><h1>Tes Kraepelin</h1>
+    <section class="kartu tumpuk">
+      <ul class="petunjuk">
+        <li>Jumlahkan dua angka yang tampil, lalu tekan angka satuannya saja.</li>
+        <li>Contoh: 7 + 8 = 15, tekan <b>5</b>.</li>
+        <li>Soal langsung berganti setelah Anda menekan angka dan jawaban tidak bisa diubah.</li>
+        <li>Waktunya 90 detik. Jaga kecepatan tetap merata sampai akhir.</li>
+      </ul>
+      <button class="tombol utama penuh" data-aksi="kr-mulai">Mulai 90 detik</button>
+      <button class="tombol penuh" data-aksi="kr-kembali">Kembali</button>
+    </section></div>`;
+}
+function gambarKr() {
+  app.innerHTML = `<div class="sempit tumpuk">
+    <section class="kartu kr-soal angka" aria-live="polite" aria-atomic="true"><div id="kr-a"></div><div id="kr-b"></div></section>
+    <div class="papan" role="group" aria-label="Papan angka">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(n => `<button data-aksi="kr-jawab" data-n="${n}">${n}</button>`).join("")}</div>
+    <button class="tombol penuh" data-aksi="kr-batal">Batalkan</button></div>`;
+  tampilKr();
+}
+function tampilKr() { $("#kr-a").textContent = S.kr.a; $("#kr-b").textContent = S.kr.b; }
+function gambarKrHasil() {
+  const h = S.krHasil;
+  app.innerHTML = `<div class="sempit tumpuk"><h1>Hasil tes Kraepelin</h1>
+    <section class="petak angka">
+      <div><b>${h.dijawab}</b>Dijawab</div><div><b>${h.benar}</b>Benar</div>
+      <div><b>${h.akurasi}%</b>Akurasi</div><div><b>${koma(h.kecepatan)}</b>Jawaban per menit</div></section>
+    <section class="kartu"><h2>Stabilitas${h.stabil === null ? "" : " " + h.stabil + "%"}</h2>
+      <p>${h.ket}</p>
+      <dl class="rincian angka" style="margin-top:8px">${h.paruh.map((p, i) =>
+        `<div><dt>${i ? "45 detik kedua" : "45 detik pertama"}</dt><dd>${p.dijawab} dijawab${p.dijawab ? `, akurasi ${p.akurasi}%` : ""}</dd></div>`).join("")}</dl>
+      <p class="kecil redup">Stabilitas membandingkan jumlah jawaban kedua paruh waktu. Nilai 100% berarti sama persis.</p></section>
+    <div class="baris"><button class="tombol" data-aksi="kr-kembali">Kembali</button>
+      <button class="tombol utama" data-aksi="kr-mulai">Ulangi Kraepelin</button></div></div>`;
+}
+
+/* ===== ALUR ===== */
+function gambar() {
+  const berwaktu = S.layar === "tes" || S.layar === "kr";
+  $("#timer").hidden = !berwaktu;
+  $("#progres").hidden = S.layar !== "tes";
+  LAYAR[S.layar]();
+  if (berwaktu) detak();
+}
+function ke(layar) { S.layar = layar; simpan(); gambar(); window.scrollTo(0, 0); }
+function pindah(i) {
+  S.posisi = Math.min(ITEM.length - 1, Math.max(0, i));
+  ke("tes");
+  $("#teks").focus({ preventScroll: true });
+}
+function selesaiTes(habis) {
+  S.selesai = Math.min(Date.now(), S.akhir);
+  S.habis = habis;
+  saring = "salah";
+  tutupDialog(false);
+  ke("hasil");
+}
+function angkaBaru() {
+  const acak = () => 1 + Math.floor(Math.random() * 9), lama = S.kr;
+  let a, b;
+  do { a = acak(); b = acak(); } while (a === lama.a && b === lama.b);
+  lama.a = a; lama.b = b;
+}
+function jawabKr(n) {
+  const t = Date.now() - S.kr.mulai;
+  if (t >= DURASI_KR) return detak();
+  S.kr.log.push([t, n === (S.kr.a + S.kr.b) % 10 ? 1 : 0]);
+  angkaBaru(); simpan(); tampilKr();
+}
+function detak() {
+  if (S.layar !== "tes" && S.layar !== "kr") return;
+  const tes = S.layar === "tes";
+  const sisa = tes ? S.akhir - Date.now() : S.kr.mulai + DURASI_KR - Date.now();
+  if (sisa <= 0) {
+    if (tes) return selesaiTes(true);
+    S.krHasil = hitungKraepelin(S.kr.log);
+    S.kr = null;
+    return ke("krHasil");
+  }
+  $("#timer").textContent = jam(sisa);
+  $("#timer").classList.toggle("mepet", sisa <= (tes ? 5 * 60000 : 10000));
+}
+
+const AKSI = {
+  geser: d => pindah(S.posisi + Number(d.n)),
+  lompat: d => pindah(Number(d.i)),
+  ragu: (d, el) => {
+    if (S.ragu[S.posisi]) delete S.ragu[S.posisi]; else S.ragu[S.posisi] = true;
+    el.setAttribute("aria-pressed", !!S.ragu[S.posisi]);
+    simpan(); gambarNav();
+  },
+  selesai: async () => {
+    const belum = ITEM.length - Object.keys(S.jawab).length, ragu = Object.keys(S.ragu).length;
+    const catatan = [belum && `${belum} nomor belum diisi.`, ragu && `${ragu} nomor ditandai ragu.`].filter(Boolean);
+    const isi = (catatan.length ? catatan.join("\n") : "Semua nomor sudah diisi.") + "\nJawaban tidak bisa diubah setelah dikumpulkan.";
+    if (await tanya("Selesaikan tes?", isi, "Kumpulkan", "Lanjut mengerjakan")) selesaiTes(false);
+  },
+  saring: d => { saring = d.mode; gambarUlasan(); },
+  ulangi: async () => {
+    if (!await tanya("Ulangi tes?", "Jawaban dan hasil tes ini akan dihapus dari perangkat.", "Ulangi", "Batal")) return;
+    S = Object.assign(kosong(), { nama: S.nama, krHasil: S.krHasil });
+    ke("awal");
+  },
+  "kr-buka": () => ke("krAwal"),
+  "kr-kembali": () => ke(S.selesai ? "hasil" : "awal"),
+  "kr-mulai": () => { S.kr = { a: 0, b: 0, mulai: Date.now(), log: [] }; angkaBaru(); ke("kr"); },
+  "kr-jawab": d => jawabKr(Number(d.n)),
+  "kr-batal": () => { S.kr = null; ke("krAwal"); }
+};
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-aksi]");
+  if (el) AKSI[el.dataset.aksi](el.dataset, el);
+});
+document.addEventListener("keydown", e => {
+  if (S.layar === "kr" && /^[0-9]$/.test(e.key) && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); jawabKr(Number(e.key)); }
+});
+document.addEventListener("visibilitychange", detak);
+setInterval(detak, 250);
+gambar();
+</script>
+</body>
+</html>
